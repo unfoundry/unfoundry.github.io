@@ -1,0 +1,753 @@
+/* ==========================================================================
+   UnFoundry - Next-Gen Glassmorphism & Liquid Glass System (2026 Edition)
+   Supports Light & Dark themes with refractive optics, specular sheen,
+   subtle depth, and muted/sophisticated lighting (no garish 2025 neon).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Light Theme Tokens
+   -------------------------------------------------------------------------- */
+:root {
+  --vp-font-family-base: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono', monospace;
+
+  /* Base canvas */
+  --vp-c-bg: #f5f6f9;
+  --vp-c-bg-alt: #eceef4;
+  --vp-c-bg-elv: rgba(255, 255, 255, 0.72);
+  --vp-c-bg-soft: rgba(0, 0, 0, 0.03);
+
+  /* Sophisticated, muted editorial brand colors (no neon) */
+  --vp-c-brand-1: #435368;
+  --vp-c-brand-2: #334155;
+  --vp-c-brand-3: #1e293b;
+  --vp-c-brand-soft: rgba(67, 83, 104, 0.08);
+
+  --vp-c-text-1: #0f172a;
+  --vp-c-text-2: #475569;
+  --vp-c-text-3: #64748b;
+
+  --vp-c-border: rgba(15, 23, 42, 0.08);
+  --vp-c-divider: rgba(15, 23, 42, 0.06);
+
+  /* Liquid Glass tokens (Light) */
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-bg-hover: rgba(255, 255, 255, 0.82);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.85);
+  --glass-border-highlight: 1px solid rgba(255, 255, 255, 1);
+  --glass-inner-bevel: inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 1px 0 rgba(0, 0, 0, 0.03);
+  --glass-shadow: 0 12px 32px -4px rgba(15, 23, 42, 0.07), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+  --glass-shadow-hover: 0 20px 48px -8px rgba(15, 23, 42, 0.12), 0 8px 18px -4px rgba(15, 23, 42, 0.06);
+  --glass-blur: blur(28px) saturate(190%);
+
+  /* Ambient light gradient mesh (Muted Slate / Oyster / Soft Indigo) */
+  --mesh-orb-1: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.08) 0%, rgba(148, 163, 184, 0.05) 50%, transparent 75%);
+  --mesh-orb-2: radial-gradient(circle at 50% 50%, rgba(148, 163, 184, 0.09) 0%, rgba(203, 213, 225, 0.04) 50%, transparent 75%);
+  --mesh-grid-color: rgba(15, 23, 42, 0.025);
+
+  --badge-bg: rgba(67, 83, 104, 0.07);
+  --badge-border: rgba(67, 83, 104, 0.18);
+  --badge-color: #334155;
+
+  --tag-bg: rgba(0, 0, 0, 0.04);
+  --tag-border: rgba(0, 0, 0, 0.07);
+  --tag-color: #475569;
+
+  --subcard-bg: rgba(255, 255, 255, 0.45);
+  --subcard-border: rgba(15, 23, 42, 0.06);
+}
+
+/* --------------------------------------------------------------------------
+   Dark Theme Tokens
+   -------------------------------------------------------------------------- */
+.dark {
+  --vp-c-bg: #090a0f;
+  --vp-c-bg-alt: #0d0f17;
+  --vp-c-bg-elv: rgba(17, 21, 32, 0.75);
+  --vp-c-bg-soft: rgba(255, 255, 255, 0.03);
+
+  /* Deep titanium & understated lunar indigo */
+  --vp-c-brand-1: #818cf8;
+  --vp-c-brand-2: #6366f1;
+  --vp-c-brand-3: #4f46e5;
+  --vp-c-brand-soft: rgba(129, 140, 248, 0.1);
+
+  --vp-c-text-1: #f1f5f9;
+  --vp-c-text-2: #94a3b8;
+  --vp-c-text-3: #64748b;
+
+  --vp-c-border: rgba(255, 255, 255, 0.08);
+  --vp-c-divider: rgba(255, 255, 255, 0.06);
+
+  /* Liquid Glass tokens (Dark) */
+  --glass-bg: rgba(18, 22, 34, 0.48);
+  --glass-bg-hover: rgba(24, 30, 46, 0.65);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.09);
+  --glass-border-highlight: 1px solid rgba(255, 255, 255, 0.22);
+  --glass-inner-bevel: inset 0 1px 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 1px 0 rgba(0, 0, 0, 0.35);
+  --glass-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.65), 0 4px 16px -2px rgba(0, 0, 0, 0.4);
+  --glass-shadow-hover: 0 24px 54px -12px rgba(0, 0, 0, 0.8), 0 8px 24px -4px rgba(0, 0, 0, 0.5);
+  --glass-blur: blur(28px) saturate(190%);
+
+  /* Ambient dark illumination (smoky indigo & deep graphite, no loud neon) */
+  --mesh-orb-1: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.1) 0%, rgba(30, 41, 59, 0.08) 55%, transparent 75%);
+  --mesh-orb-2: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.07) 0%, rgba(15, 23, 42, 0.05) 55%, transparent 75%);
+  --mesh-grid-color: rgba(255, 255, 255, 0.02);
+
+  --badge-bg: rgba(129, 140, 248, 0.1);
+  --badge-border: rgba(129, 140, 248, 0.25);
+  --badge-color: #a5b4fc;
+
+  --tag-bg: rgba(255, 255, 255, 0.05);
+  --tag-border: rgba(255, 255, 255, 0.08);
+  --tag-color: #cbd5e1;
+
+  --subcard-bg: rgba(0, 0, 0, 0.25);
+  --subcard-border: rgba(255, 255, 255, 0.06);
+}
+
+/* --------------------------------------------------------------------------
+   Global Layout & Background Architecture
+   -------------------------------------------------------------------------- */
+html, body {
+  background-color: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  transition: background-color 0.4s ease, color 0.3s ease;
+  min-height: 100vh;
+}
+
+/* Layout width overrides to utilize wider screen space comfortably */
+@media (min-width: 960px) {
+  .VPDoc:not(.has-sidebar) .container {
+    max-width: 1260px !important;
+  }
+  .VPDoc:not(.has-sidebar) .content {
+    max-width: 1200px !important;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+  }
+}
+
+@media (min-width: 1440px) {
+  .VPDoc:not(.has-sidebar) .container {
+    max-width: 1360px !important;
+  }
+  .VPDoc:not(.has-sidebar) .content {
+    max-width: 1300px !important;
+  }
+}
+
+.VPDoc .content-container {
+  max-width: 100% !important;
+}
+
+/* Subtle architectural micro-grid pattern */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--mesh-grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--mesh-grid-color) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, black 40%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, black 40%, transparent 90%);
+  pointer-events: none;
+  z-index: -2;
+}
+
+/* Atmospheric organic light diffusers (ambient refraction) */
+body::after {
+  content: '';
+  position: fixed;
+  top: -15vh;
+  left: 15vw;
+  width: 65vw;
+  height: 65vw;
+  max-width: 900px;
+  max-height: 900px;
+  background: var(--mesh-orb-1);
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: -1;
+  animation: liquidBreathe 18s ease-in-out infinite alternate;
+}
+
+@keyframes liquidBreathe {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(3vw, 4vh) scale(1.08); }
+  100% { transform: translate(-2vw, 2vh) scale(0.96); }
+}
+
+/* --------------------------------------------------------------------------
+   VitePress Top Navigation - Ultra Frosted Glass
+   -------------------------------------------------------------------------- */
+.VPNavBar {
+  background: var(--vp-c-bg-elv) !important;
+  backdrop-filter: var(--glass-blur) !important;
+  -webkit-backdrop-filter: var(--glass-blur) !important;
+  border-bottom: 1px solid var(--vp-c-divider) !important;
+  box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.05);
+  transition: background 0.3s ease, border-color 0.3s ease !important;
+}
+
+.VPNavBar .content {
+  max-width: 1360px !important;
+}
+
+/* --------------------------------------------------------------------------
+   Hero Section Typography & Layout
+   -------------------------------------------------------------------------- */
+.VPHomeHero {
+  padding-top: 5rem !important;
+  padding-bottom: 3.5rem !important;
+}
+
+.VPHomeHero .name {
+  background: linear-gradient(140deg, var(--vp-c-text-1) 20%, var(--vp-c-brand-1) 85%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.04em !important;
+}
+
+.VPHomeHero .text {
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  color: var(--vp-c-text-1) !important;
+}
+
+.VPHomeHero .tagline {
+  color: var(--vp-c-text-2) !important;
+  font-size: 1.2rem !important;
+  line-height: 1.6 !important;
+  max-width: 620px !important;
+}
+
+/* Hero image container glow */
+.VPHomeHero .image-container {
+  position: relative;
+}
+.VPHomeHero .image-container::before {
+  content: '';
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--vp-c-brand-soft) 0%, transparent 70%);
+  filter: blur(40px);
+  z-index: -1;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons - Specular Highlight & Glass Touch
+   -------------------------------------------------------------------------- */
+.VPButton.brand {
+  background: linear-gradient(135deg, var(--vp-c-brand-2), var(--vp-c-brand-3)) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 9999px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 14px -2px rgba(15, 23, 42, 0.25), inset 0 1px 1px 0 rgba(255, 255, 255, 0.35) !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.VPButton.brand:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.35), inset 0 1px 1px 0 rgba(255, 255, 255, 0.5) !important;
+}
+
+.VPButton.alt {
+  background: var(--glass-bg) !important;
+  backdrop-filter: var(--glass-blur) !important;
+  -webkit-backdrop-filter: var(--glass-blur) !important;
+  border: var(--glass-border) !important;
+  box-shadow: var(--glass-inner-bevel), var(--glass-shadow) !important;
+  border-radius: 9999px !important;
+  font-weight: 600 !important;
+  color: var(--vp-c-text-1) !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.VPButton.alt:hover {
+  background: var(--glass-bg-hover) !important;
+  border: var(--glass-border-highlight) !important;
+  transform: translateY(-2px);
+  color: var(--vp-c-text-1) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Feature Cards - Specular Rim & Liquid Blur
+   -------------------------------------------------------------------------- */
+.VPFeatures {
+  padding: 3rem 1.5rem !important;
+  max-width: 1360px !important;
+  margin: 0 auto !important;
+}
+
+.VPFeature {
+  position: relative !important;
+  background: var(--glass-bg) !important;
+  backdrop-filter: var(--glass-blur) !important;
+  -webkit-backdrop-filter: var(--glass-blur) !important;
+  border: var(--glass-border) !important;
+  border-radius: 1.5rem !important;
+  padding: 2.25rem 2rem !important;
+  box-shadow: var(--glass-inner-bevel), var(--glass-shadow) !important;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  overflow: hidden !important;
+}
+
+/* Refractive top-edge specular line */
+.VPFeature::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  pointer-events: none;
+}
+
+.VPFeature:hover {
+  background: var(--glass-bg-hover) !important;
+  border: var(--glass-border-highlight) !important;
+  transform: translateY(-4px);
+  box-shadow: var(--glass-inner-bevel), var(--glass-shadow-hover) !important;
+}
+
+.VPFeature .icon {
+  background: var(--badge-bg) !important;
+  border: 1px solid var(--badge-border) !important;
+  border-radius: 1rem !important;
+  margin-bottom: 1.25rem !important;
+  font-size: 1.6rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 48px !important;
+  height: 48px !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.15) !important;
+}
+
+.VPFeature .title {
+  color: var(--vp-c-text-1) !important;
+  font-weight: 700 !important;
+  font-size: 1.15rem !important;
+  letter-spacing: -0.02em !important;
+}
+
+.VPFeature .details {
+  color: var(--vp-c-text-2) !important;
+  line-height: 1.65 !important;
+  font-size: 0.95rem !important;
+}
+
+/* --------------------------------------------------------------------------
+   Custom Glassmorphism Utilities (.glass-card, .glass-badge, .glass-tag)
+   -------------------------------------------------------------------------- */
+.glass-card {
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  box-shadow: var(--glass-inner-bevel), var(--glass-shadow);
+  border-radius: 1.5rem;
+  padding: 2.25rem;
+  margin: 1.75rem 0;
+  overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  pointer-events: none;
+}
+
+.glass-card:hover {
+  background: var(--glass-bg-hover);
+  border: var(--glass-border-highlight);
+  transform: translateY(-2px);
+  box-shadow: var(--glass-inner-bevel), var(--glass-shadow-hover);
+}
+
+.glass-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 9999px;
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  color: var(--badge-color);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+.glass-tag {
+  display: inline-block;
+  padding: 0.22rem 0.65rem;
+  border-radius: 0.5rem;
+  background: var(--tag-bg);
+  border: 1px solid var(--tag-border);
+  color: var(--tag-color);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.glass-subcard {
+  background: var(--subcard-bg);
+  border: 1px solid var(--subcard-border);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   Products Page Specific Wide Responsive Grid & Components
+   -------------------------------------------------------------------------- */
+.products-header {
+  margin-top: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.products-title {
+  font-size: 2.5rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.035em !important;
+  margin: 0.5rem 0 !important;
+}
+
+.products-subtitle {
+  font-size: 1.15rem;
+  color: var(--vp-c-text-2);
+  line-height: 1.6;
+  max-width: 820px;
+  margin: 0;
+}
+
+.product-showcase {
+  padding: 2.5rem !important;
+}
+
+.product-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.product-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.product-logo-box {
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  border-radius: 1.2rem;
+  padding: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+.product-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.product-heading {
+  margin: 0 !important;
+  font-size: 1.75rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+}
+
+.product-tags-row {
+  display: flex;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Main 2-Column Side-by-Side Product Presentation */
+.product-main-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 960px) {
+  .product-main-layout {
+    grid-template-columns: 1.05fr 1.15fr;
+    align-items: start;
+  }
+}
+
+.product-lead-text {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+  margin-bottom: 0.85rem;
+  line-height: 1.5;
+}
+
+.product-description {
+  color: var(--vp-c-text-2);
+  line-height: 1.65;
+  margin-bottom: 1.75rem;
+}
+
+.feature-pills-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.feature-pill {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+}
+
+.pill-icon {
+  font-size: 1.3rem;
+  line-height: 1;
+  padding-top: 0.15rem;
+}
+
+.pill-title {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--vp-c-text-1);
+  margin-bottom: 0.2rem;
+}
+
+.pill-desc {
+  font-size: 0.84rem;
+  color: var(--vp-c-text-2);
+  line-height: 1.45;
+}
+
+.preview-frame {
+  border-radius: 1.15rem;
+  overflow: hidden;
+  border: 1px solid var(--vp-c-divider);
+  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.35);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.preview-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Multi-Column Product Grids */
+.products-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 2.75rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.products-section-title {
+  margin: 0 !important;
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  color: var(--vp-c-text-1) !important;
+  border-top: none !important;
+  padding-top: 0 !important;
+}
+
+.products-section-desc {
+  margin: 0 !important;
+  font-size: 0.92rem;
+  color: var(--vp-c-text-2);
+}
+
+.products-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .products-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1180px) {
+  .products-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.products-grid-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .products-grid-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.product-card-compact {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 0 !important;
+  padding: 1.75rem !important;
+}
+
+.compact-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.compact-badge-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 0.95rem;
+  border: 1px solid var(--badge-border);
+  background: var(--badge-bg);
+  color: var(--badge-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+.compact-btn {
+  padding: 0.35rem 0.95rem !important;
+  font-size: 0.8rem !important;
+  text-decoration: none !important;
+  line-height: 1.4 !important;
+}
+
+.compact-title {
+  margin: 0 0 0.35rem !important;
+  font-size: 1.3rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+  border-top: none !important;
+  padding-top: 0 !important;
+}
+
+.compact-subtitle {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+  margin-bottom: 0.75rem;
+  line-height: 1.45;
+}
+
+.compact-tags {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.compact-desc {
+  color: var(--vp-c-text-2);
+  line-height: 1.6;
+  font-size: 0.9rem;
+  margin: 0 0 1.25rem;
+}
+
+.compact-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-bottom: 1.5rem;
+}
+
+.compact-highlight-item {
+  background: var(--subcard-bg);
+  border: 1px solid var(--subcard-border);
+  border-radius: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--vp-c-text-2);
+}
+
+.compact-highlight-item strong {
+  color: var(--vp-c-text-1);
+}
+
+.compact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+/* --------------------------------------------------------------------------
+   Footer & Standard Doc Polishing
+   -------------------------------------------------------------------------- */
+.VPFooter {
+  background: var(--vp-c-bg-elv) !important;
+  backdrop-filter: var(--glass-blur) !important;
+  -webkit-backdrop-filter: var(--glass-blur) !important;
+  border-top: 1px solid var(--vp-c-divider) !important;
+  color: var(--vp-c-text-3) !important;
+}
+
+.vp-doc h1, .vp-doc h2, .vp-doc h3 {
+  color: var(--vp-c-text-1);
+  letter-spacing: -0.025em;
+}
+
+.vp-doc p {
+  color: var(--vp-c-text-2);
+}
+
+.vp-doc a {
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.vp-doc a:hover {
+  text-decoration: underline;
+}
